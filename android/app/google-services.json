@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "518795409154",
+    "project_id": "chameguinho",
+    "storage_bucket": "chameguinho.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:518795409154:android:6088dbb752de9d88dff41b",
+        "android_client_info": {
+          "package_name": "app.chameguinho"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_QiLj88Wf6gAXaJLn3UNCi0LcJSIjoVs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
