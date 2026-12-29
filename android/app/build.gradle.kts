@@ -4,7 +4,7 @@ if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google
 android {
     namespace = "app.chameguinho"
     compileSdk = 35
-    defaultConfig { applicationId = "app.chameguinho"; minSdk = 26; targetSdk = 34; versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt(); versionName = "1.$versionCode" }
+    defaultConfig { applicationId = "app.chameguinho"; minSdk = 26; targetSdk = 34; versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt(); versionName = "2.$versionCode" }
     // Assinatura fixa: com ela, versões novas instalam por cima. A senha fica só nos segredos do GitHub (APK_SENHA).
     val senha = System.getenv("APK_SENHA").orEmpty(); val chave = rootProject.file("chave.p12")
     signingConfigs { if (senha.isNotEmpty() && chave.exists()) create("nossa") { storeFile = chave; storeType = "PKCS12"; storePassword = senha; keyAlias = "chameguinho"; keyPassword = senha } }

@@ -70,7 +70,9 @@ const finish = async done => {
 // no Android, o app guarda o código do widget e recebe os avisos do Google
 const android = async () => {
   if (!Android.temCodigo()) { const { data } = await sb.rpc('criar_token_widget'); if (data) Android.guardarCodigo(data); }
-  const t = Android.aviso(); if (t) await sb.from('push_subs').upsert({ endpoint: t, kind: 'fcm', keys: {}, user_id: me });
+  // na primeira abertura, o Google pode levar alguns segundos para dar o endereço do celular
+  let t = Android.aviso(); for (let i = 0; !t && i < 10; i++) { await new Promise(r => setTimeout(r, 3000)); t = Android.aviso(); }
+  if (t) await sb.from('push_subs').upsert({ endpoint: t, kind: 'fcm', keys: {}, user_id: me });
 };
 let modo = 'entrar';
 const TX = { entrar: ['Que bom te ver!', 'Entrar', 'Tenho um convite', ''], novo: ['Criar minha conta', 'Criar conta', 'Já tenho conta', 'Código do convite'], senha: ['Trocar a senha', 'Trocar e entrar', 'Voltar', 'Código que seu amor te mandou'] };
