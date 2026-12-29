@@ -21,7 +21,7 @@ class Tela : Activity() {
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
         web = WebView(this); setContentView(web)
-        web.setBackgroundColor(0xFFFDF3E4.toInt())
+        web.setBackgroundColor(android.graphics.Color.TRANSPARENT)
         web.settings.apply { javaScriptEnabled = true; domStorageEnabled = true; allowFileAccess = false; allowContentAccess = false; mediaPlaybackRequiresUserGesture = false; textZoom = 100 }
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, false)
         web.addJavascriptInterface(Ponte(), "Android")
@@ -65,6 +65,12 @@ class Tela : Activity() {
         @JavascriptInterface fun temCodigo() = Dados.prefs(this@Tela).contains("codigo")
         @JavascriptInterface fun guardarCodigo(t: String) { if (Regex("[0-9a-f]{64}").matches(t)) { Dados.prefs(this@Tela).edit().putString("codigo", t).commit(); Dados.jaBuscar(this@Tela) } }
         @JavascriptInterface fun aviso(): String = Dados.prefs(this@Tela).getString("fcm", "") ?: ""
+        @Suppress("DEPRECATION") @JavascriptInterface fun tema(escuro: Boolean) = runOnUiThread {
+            window.statusBarColor = if (escuro) 0xFF4A363A.toInt() else 0xFFFBDCCB.toInt()
+            window.navigationBarColor = if (escuro) 0xFF3B2D30.toInt() else 0xFFFFFAF1.toInt()
+            web.setBackgroundColor(if (escuro) 0xFF2B2023.toInt() else 0xFFFDF3E4.toInt())
+            androidx.core.view.WindowCompat.getInsetsController(window, web).apply { isAppearanceLightStatusBars = !escuro; isAppearanceLightNavigationBars = !escuro }
+        }
         @JavascriptInterface fun pedirAvisos() = runOnUiThread { if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) }
         @JavascriptInterface fun saiu() { val f = aviso(); Dados.prefs(this@Tela).edit().clear().putString("fcm", f).commit(); Widget.desenhar(this@Tela) }
     }

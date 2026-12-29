@@ -1,0 +1,9 @@
+<resources>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#4A363A</item>
+        <item name="android:navigationBarColor">#3B2D30</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">false</item>
+        <item name="android:windowBackground">@drawable/fundo_app</item>
+    </style>
+</resources>

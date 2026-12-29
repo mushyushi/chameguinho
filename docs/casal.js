@@ -121,6 +121,9 @@ const posters = form => {
   $('f-name').addEventListener('input', () => { clearTimeout(t); t = setTimeout(go, 700); });
   form.querySelectorAll('[name=type]').forEach(r => r.addEventListener('change', go));
 };
+// ---- aparência: segue o celular ou a escolha da pessoa, e pinta também as barras do aparelho ----
+const noite = matchMedia('(prefers-color-scheme: dark)'), tema = () => { let t = ''; try { t = localStorage.getItem('tema') || ''; } catch {} if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; const e = t ? t === 'dark' : noite.matches; document.querySelector('meta[name=theme-color]').content = e ? '#4a363a' : '#fbdccb'; try { window.Android?.tema?.(e); } catch {} return t; };
+noite.addEventListener('change', tema); $('ajTe').value = tema(); $('ajTe').onchange = e => { try { e.target.value ? localStorage.setItem('tema', e.target.value) : localStorage.removeItem('tema'); } catch {} tema(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me) load(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.casal = { login, blob, foto, settings, posters, okPoster };
